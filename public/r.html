@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creator Year in Review</title>
+  <meta name="description" content="Rekap tahunan seorang kreator — kartu publik, narasi, dan target tahun depan.">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d4a94e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' fill='%231a1405'%3ER%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">R</span>
+        <span class="brand-name">Creator Year in Review<small data-i18n="brandSub">Rekap Tahunan Kreator</small></span>
+      </a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="langId" class="active" type="button">ID</button>
+        <button id="langEn" type="button">EN</button>
+      </div>
+    </header>
+
+    <main id="recapMain">
+      <p class="center-note" id="loadingNote">Memuat rekap…</p>
+      <div class="card-stage" style="position:static">
+        <div class="card" id="recapCard" hidden></div>
+      </div>
+
+      <section class="story" id="story" hidden>
+        <h2 data-i18n="storyTitle">Cerita tahun ini</h2>
+        <span class="source-tag" id="sourceTag"></span>
+        <div id="narrative"></div>
+        <h2 style="margin-top:26px" data-i18n="goalsTitle">Tiga target tahun depan</h2>
+        <ul class="goals" id="goals"></ul>
+      </section>
+
+      <div class="share-row" id="shareRow" hidden>
+        <button id="copyBtn" type="button"></button>
+        <a id="shareX" target="_blank" rel="noopener"></a>
+        <a id="shareWa" target="_blank" rel="noopener"></a>
+      </div>
+
+      <p class="center-note"><a href="/" data-i18n="makeYours">Buat rekap tahunanmu sendiri →</a></p>
+    </main>
+
+    <footer class="site">
+      <span>Creator Year in Review · Netlify Unwrapped Track 2</span>
+      <span data-i18n="footTech">Disimpan di Netlify Database · Narasi via Netlify AI Gateway</span>
+    </footer>
+  </div>
+
+  <script src="/shared.js" defer></script>
+  <script src="/recap.js" defer></script>
+</body>
+</html>

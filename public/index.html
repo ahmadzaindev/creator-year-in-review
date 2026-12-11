@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creator Year in Review — Rekap Tahunan Kreator</title>
+  <meta name="description" content="Ubah statistik channel tahunanmu menjadi kartu rekap publik yang bisa dibagikan, lengkap dengan narasi dan target tahun depan.">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d4a94e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' fill='%231a1405'%3ER%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">R</span>
+        <span class="brand-name">Creator Year in Review<small data-i18n="brandSub">Rekap Tahunan Kreator</small></span>
+      </a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="langId" class="active" type="button">ID</button>
+        <button id="langEn" type="button">EN</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow" data-i18n="eyebrow">Year in Review · 2026</div>
+      <h1 data-i18n-html="heroTitle">Satu tahun perjuangan,<br><em>satu kartu untuk dibagikan.</em></h1>
+      <p data-i18n="heroText">Masukkan statistik channel-mu tahun ini. Kami menyimpannya, menulis narasi rekapnya, dan memberimu halaman publik berisi kartu 4:5 yang siap dibagikan ke penontonmu.</p>
+      <div class="hero-badges">
+        <span class="badge">Netlify Database</span>
+        <span class="badge">Netlify AI Gateway</span>
+        <span class="badge" data-i18n="badgeFree">Gratis · tanpa daftar</span>
+      </div>
+    </section>
+
+    <div class="grid">
+      <form class="panel" id="recapForm" novalidate>
+        <h2 data-i18n="formTitle">Statistik channel-mu</h2>
+        <p class="sub" data-i18n="formSub">Isi angka aslinya — narasi hanya memakai angka yang kamu berikan.</p>
+
+        <div class="field">
+          <label for="channelName" data-i18n="fChannel">Nama channel *</label>
+          <input id="channelName" name="channelName" required maxlength="80" placeholder="Layar Hati">
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="platform" data-i18n="fPlatform">Platform</label>
+            <select id="platform" name="platform">
+              <option>YouTube</option>
+              <option>TikTok</option>
+              <option>Instagram</option>
+              <option>Twitch</option>
+              <option>X</option>
+              <option value="Other">Lainnya / Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="year" data-i18n="fYear">Tahun rekap</label>
+            <input id="year" name="year" type="number" min="2000" max="2100" value="2026">
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="subsStart" data-i18n="fSubsStart">Subscriber awal tahun</label>
+            <input id="subsStart" name="subsStart" type="number" min="0" placeholder="120">
+          </div>
+          <div class="field">
+            <label for="subsEnd" data-i18n="fSubsEnd">Subscriber akhir tahun</label>
+            <input id="subsEnd" name="subsEnd" type="number" min="0" placeholder="298">
+          </div>
+        </div>
+
+        <div class="row3">
+          <div class="field">
+            <label for="totalViews" data-i18n="fViews">Total views</label>
+            <input id="totalViews" name="totalViews" type="number" min="0" placeholder="125000">
+          </div>
+          <div class="field">
+            <label for="watchHours" data-i18n="fHours">Jam tayang</label>
+            <input id="watchHours" name="watchHours" type="number" min="0" placeholder="75">
+          </div>
+          <div class="field">
+            <label for="videosPublished" data-i18n="fVideos">Video terbit</label>
+            <input id="videosPublished" name="videosPublished" type="number" min="0" placeholder="140">
+          </div>
+        </div>
+
+        <div class="field">
+          <label data-i18n="fMonthly">Subscriber per bulan (opsional — untuk grafik)</label>
+          <div class="months" id="months"></div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="topVideo" data-i18n="fTopVideo">Video terlaris tahun ini</label>
+            <input id="topVideo" name="topVideo" maxlength="140" placeholder="Menantu Miskin Ep 1">
+          </div>
+          <div class="field">
+            <label for="topVideoViews" data-i18n="fTopViews">Views video terlaris</label>
+            <input id="topVideoViews" name="topVideoViews" type="number" min="0" placeholder="48200">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="hardestMoment" data-i18n="fHardest">Momen tersulit tahun ini</label>
+          <textarea id="hardestMoment" name="hardestMoment" maxlength="280" placeholder="Tiga bulan pertama views sepi dan hampir berhenti…"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="nextTarget" data-i18n="fTarget">Target tahun depan</label>
+          <input id="nextTarget" name="nextTarget" maxlength="140" placeholder="1.000 subscriber + monetisasi">
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" id="submitBtn" type="submit" data-i18n="btnCreate">Buat Rekap Saya</button>
+          <button class="btn btn-ghost" id="exampleBtn" type="button" data-i18n="btnExample">Isi Contoh</button>
+        </div>
+        <p class="form-error" id="formError" role="alert"></p>
+        <p class="privacy-note" data-i18n="privacy">Rekap yang kamu buat bersifat publik di tautannya (siapa pun yang punya tautan bisa melihat). Jangan masukkan data pribadi sensitif.</p>
+      </form>
+
+      <div class="card-stage">
+        <div class="card fade-in" id="previewCard" aria-live="polite"></div>
+        <p class="center-note" data-i18n="previewNote">Pratinjau langsung — kartu finalmu akan tampil di halaman publiknya.</p>
+      </div>
+    </div>
+
+    <footer class="site">
+      <span>Creator Year in Review · Netlify Unwrapped Track 2</span>
+      <span data-i18n="footTech">Disimpan di Netlify Database · Narasi via Netlify AI Gateway</span>
+    </footer>
+  </div>
+
+  <script src="/shared.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

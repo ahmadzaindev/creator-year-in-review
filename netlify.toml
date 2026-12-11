@@ -1,0 +1,31 @@
+# Creator Year in Review — Netlify Unwrapped Track 2 (Year in Review)
+# Primitives: Netlify Database (recap storage) + Netlify AI Gateway (narrative)
+
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+# Public recap pages: /r/<slug> serves the recap card page
+[[redirects]]
+  from = "/r/:slug"
+  to = "/r.html"
+  status = 200
+
+# API routes map to functions
+[[redirects]]
+  from = "/api/create-recap"
+  to = "/.netlify/functions/create-recap"
+  status = 200
+
+[[redirects]]
+  from = "/api/get-recap"
+  to = "/.netlify/functions/get-recap"
+  status = 200
+
+[[redirects]]
+  from = "/api/ai-narrative"
+  to = "/.netlify/functions/ai-narrative"
+  status = 200
+
+[functions]
+  node_bundler = "esbuild"
